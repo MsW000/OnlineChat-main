@@ -1,0 +1,5 @@
+.env
+.env.local
+.env.*local
+__pycashe__/
+*.pyc

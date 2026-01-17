@@ -1,0 +1,81 @@
+Подгтовка ЭТАП : Docker + PostgreSQL( docker-compose.yml,) чтобы поднимать базу и приложение одной командой.
+
+ЭТАП 1: БАЗОВАЯ АРХИТЕКТУРА И АУТЕНТИФИКАЦИЯ
+    Проектирование БД (SQLAlchemy Alembic)
+    FastAPI или Django? Выбор фреймворка.
+    Реализация Auth (Аутентификация):
+        хеширование паролей (bcrypt, passlib)
+        эндпоинты: POST /register, POST /login
+        JWT (JSON Web Tokens) для авторизации. Пользователь логинится, получает токен, и этот токен отправляет в заголовке для доступа к защищенным эндпоинтам.
+        Результат этапа: Работающее API, которое может регистрировать пользователей и выдавать им токены. Проверяйте через Postman/Insomnia.
+
+
+ЭТАП 2: СОЗДАНИЕ ЧАТА (CONSOLE & HTTP API)
+    CRUD для сообщений (поа через HTTP):
+    Консольный клиент (Первое "приложение"):
+
+ЭТАП 3: REAL-TIME С ПОМОЩЬЮ WEBSOCKETS
+    Изучение WebSockets
+    Реализация WebSocket-эндпоинта
+    Обновление консольного клиента
+
+ЭТАП 4: УСЛОЖНЕНИЕ ЛОГИКИ И АРХИТЕКТУРЫ
+    Модель комнат/чатов (ChatRoom, UserChatRoom).
+    Выделение Auth-сервиса (Первый шаг к микросервисам).
+    Добавление Redis.
+
+ЭТАП 5: FRONTEND DJANGO
+    Вариант А (Django как чисто Frontend)
+    Вариант Б (Современный фронтенд - React, Vue.js или даже HTMX)
+
+ЭТАП 6: ПРОДУКЦИОННЫЕ ШТРИХИ 
+    Тестирование:
+    Логирование:
+    Документация API: В FastAPI (Swagger/ReDoc)
+    Docker-образа для всех сервисов
+    Orchestration:
+
+В итоге приложение будет:
+    Многосервисное (микросервисное) приложение.
+    Реализация JWT-аутентификации.
+    Real-time обновления через WebSockets.
+    Работа с Docker, Docker Compose, PostgreSQL, Redis.
+    Чистое RESTful/WebSocket API.
+    Фронтенд (на выбор).
+    Готовность к деплою (контейнеризация, компоновка).
+    Код на GitHub с вменяемым README (опишите архитектуру, как запустить).
+
+cd D:\Projects\OnlineChat\backend
+docker-compose down
+docker-compose up --build
+
+
+ ЧТО УЧИТЬ ДАЛЬШЕ (по приоритету):
+
+    SQLAlchemy Core - как работает db.query(User).filter_by(...)
+    Pydantic схемы - для валидации данных в API
+    Alembic - миграции (изменение структуры БД)
+    FastAPI Depends - зависимости, middleware
+    Docker networking - как контейнеры общаются
+
+Добавь в свою работающую систему:
+
+    Модель Message с полями: id, text, user_id
+    Эндпоинт POST /messages для создания
+    Эндпоинт GET /messages для чтения
+
+
+структура на данный момент:
+
+OnlineChat/
+├── backend/                    # ← Ты находишься здесь при запуске
+│   ├── app/                    # ← Папка с кодом
+│   │   ├── .env
+│   │   ├── db.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── __init__.py
+│   ├── docker-compose.yml
+│   ├── Dockerfile              
+│   └── requirements.txt
+└── venv/
